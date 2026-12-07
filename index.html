@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Room · A 3D study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1e9;color:#3b302b;font:15px system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:clamp(16px,4vw,58px)}
+header,footer{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font:normal clamp(40px,6vw,82px)/.95 Georgia,serif;letter-spacing:-.05em;margin:0 0 15px}
+nav{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}button{border:1px solid #958376;border-radius:30px;padding:8px 14px;background:#fffaf4;color:inherit;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#e8d9c9}
+:focus-visible{outline:3px solid #805a4c;outline-offset:3px}
+#stage{height:clamp(300px,69vh,820px);min-height:300px;display:grid;place-items:center;border-radius:18px;overflow:hidden;background:#e7d8c8}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+footer{padding:14px 0;color:#57483f;font-size:13px}details p{max-width:62ch}summary{cursor:pointer}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+<script defer src="./character.js"></script>
+<script defer src="./sketch.js"></script>
+</head>
+<body>
+<main>
+<header>
+<h1>My Room</h1>
+<nav aria-label="Room controls">
+<button id="character-view" type="button" aria-pressed="false">Character</button>
+<button id="front" type="button">Front view</button>
+<button id="reset" type="button">Reset view</button>
+<button id="lamp" type="button" aria-pressed="false">Lamp</button>
+</nav>
+</header>
+<div id="stage"><p id="status" role="status">Loading the 3D room…</p></div>
+<footer>
+<span id="controls">Arrow keys to walk · Drag to orbit · Scroll, pinch or + / − to zoom</span>
+<details><summary>Why 3D?</summary><p>Orbiting reveals the depth of the furniture and the space between objects. The room and the character share a 3D space. Open the character view to orbit the figure and see the hat, braids and outfit from all sides.</p></details>
+</footer>
+</main>
+</body>
+</html>
